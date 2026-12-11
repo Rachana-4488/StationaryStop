@@ -1,0 +1,34 @@
+# StationaryStop: allowlist .gitignore
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/stationerystop-child/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/stationerystop-core/
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/stationerystop-*.php
+# Safety net
+wp-config.php
+.env
+.env.*
+*.sql
+*.sql.gz
+*.zip
+*.wpress
+*.log
+*.bak
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+node_modules/
+.sass-cache/
+.cache/
+auth.json
