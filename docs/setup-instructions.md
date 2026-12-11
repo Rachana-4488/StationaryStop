@@ -31,7 +31,34 @@ Choose your own WordPress admin username and password in LocalWP. Never commit t
    git checkout -f -t origin/main
    ```
    Because the `.gitignore` is an allowlist, WordPress core and `wp-config.php` stay untracked.
-4. Install the parent theme and required plugins from WordPress.org through the dashboard.
+4. Install the theme and required plugins from WordPress.org through the dashboard (see below).
+
+## Theme and plugins used (installed via WordPress, not stored in Git)
+
+| Item | Status |
+|---|---|
+| Kadence theme (free) | Active |
+| WooCommerce | Active (currency INR, store country India) |
+| WooCommerce PayPal Payments | Active, not connected to any PayPal account (only Cash on Delivery is enabled) |
+| Jetpack, Google Listings & Ads | Active |
+| Shopire theme | Inactive fallback |
+| Reddit for WooCommerce, Snapchat for WooCommerce, Fable Extra, MailPoet | Inactive |
+
+Store configuration done in the dashboard (stored in the database, not Git): Kadence Customizer settings, menus "Main Navigation" and "Footer Links", footer widgets, the Home page, product categories and the eight DEMO products. Use a LocalWP export or a database backup to move these between machines.
+
+## Existing StationeryStop site (this machine)
+
+The Git repository already lives in `~/Local Sites/stationarystop/app/public`. Day-to-day:
+
+```bash
+cd "$HOME/Local Sites/stationarystop/app/public"
+git status
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Only allowlisted files (docs, README, our own child theme / plugin) can be committed.
 
 ## Accessing the site
 

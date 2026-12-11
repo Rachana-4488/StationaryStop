@@ -1,8 +1,8 @@
-# Project brief: StationaryStop
+# Project brief: StationeryStop
 
 ## Summary
 
-StationaryStop is a fictional online store selling stationery and sports products. It is a portfolio project that demonstrates WordPress and WooCommerce development for freelance clients.
+StationeryStop is a fictional online store selling stationery and sports products. It is a portfolio project that demonstrates WordPress and WooCommerce development for freelance clients.
 
 ## Goals
 
@@ -28,5 +28,5 @@ StationaryStop is a fictional online store selling stationery and sports product
 
 - Budget: free tools first.
 - Primary editor: Gutenberg; Elementor only if necessary.
-- Theme direction: evaluate Kadence Free.
+- Theme: Kadence (free), chosen over Astra and Blocksy for its Gutenberg-first design and free WooCommerce options.
 - Default Git branch: `main`.
