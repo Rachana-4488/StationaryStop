@@ -19,6 +19,9 @@ A database backup was taken before these changes (kept locally, not in Git). No 
 
 - **About Us** rewritten for StationeryStop as a fictional portfolio demo store. It no longer mentions the old brand name, and no business details are invented.
 
+- **Contact** page replaced with a short demo contact notice. It explains that StationeryStop is a fictional portfolio demonstration, not an operating store, and that no real orders, deliveries or customer support requests are accepted. It links to the FAQ and the policy pages. The old brand name, the old support email address and the phone-number placeholders were removed, and no contact details were invented.
+- **Old brand name check after this change:** no published content, settings, product data, orders or theme files mention it. Only five old page revisions still contain it (About Us, Contact and Shipping Policy). These are not public and were kept.
+
 ### Checkout certificate investigation
 
 The browser used for the audit still refuses `https://stationarystop.local` with `ERR_CERT_AUTHORITY_INVALID`.
