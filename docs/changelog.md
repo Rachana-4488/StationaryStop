@@ -4,6 +4,37 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-14 (Session 12: guest checkout test)
+
+A database backup was taken before the test (kept locally, not in Git).
+
+### Changed
+
+- Stock management turned on for **two products only**, each set to 50 units: DEMO – Watercolour Paint Set and DEMO – Gel Pen Set. All other products still do not track stock.
+
+### Test order #202 (fictional portfolio test order, kept on purpose)
+
+**Order details**
+
+- **Customer:** a signed-out guest using fictional details only: "Test Customer", guest.test@example.com, 1 Demo Street, Ahmedabad, Gujarat 380001.
+- **How it was placed:** through WooCommerce's Store API checkout, the same route the storefront checkout uses.
+- **Order note:** "Fictional portfolio test order (Session 12). Not a real customer."
+- **Cart:** Watercolour Set ₹449 + Gel Pen Set ₹169 = ₹618, minus DEMO10 ₹61.80, plus Gujarat flat-rate shipping ₹49, tax ₹0. **Total ₹605.20**, as expected.
+
+**Results**
+
+| Check | Result |
+|---|---|
+| Guest checkout | Succeeded; no user account was created (customer ID 0, user count unchanged) |
+| Confirmation page | "Thank you. Your order has been received." It shows order #202, the items, subtotal, discount, shipping, total ₹605.20, Cash on delivery and the addresses |
+| Order record | Status Processing, payment Cash on delivery, coupon demo10 |
+| Coupon | DEMO10 usage count 0 → 1, recorded against the guest email |
+| Stock | Watercolour Set 50 → 49; Gel Pen Set 50 → 49 (logged in the order notes) |
+| Emails (LocalWP Mailpit) | Admin "New order: #202" and customer "Your StationeryStop order has been received!" both delivered |
+| Repeat coupon (no second order) | The Store API accepts DEMO10 into the cart again. WooCommerce's checkout-stage check then refuses it for the same email: "Usage limit for coupon "demo10" has been reached." Once-per-customer is therefore enforced at checkout, not when the code is applied |
+
+Orders #44, #111, #112 and #186 were not modified. Live payment gateways remain disabled.
+
 ## 2026-12-14 (follow-up after Session 11)
 
 A database backup was taken before this change (kept locally, not in Git).

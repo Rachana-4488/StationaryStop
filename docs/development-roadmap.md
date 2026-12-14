@@ -17,5 +17,5 @@ Status key: **Done**, **In progress**, **Pending**. Only work that has actually 
 | 11 | Remaining pages content: About, Contact, FAQ, policies | Pending |
 | 12 | Custom functionality in `stationerystop-core` plugin (only if required) | Pending |
 | 13 | Performance, SEO basics and accessibility review | Pending |
-| 14 | Testing: full checkout flow in test mode, responsive and cross-browser checks | Pending |
+| 14 | Testing: full checkout flow in test mode (guest COD order #202 passed, Session 12); responsive and cross-browser checks | In progress |
 | 15 | Portfolio write-up, screenshots and demo deployment | Pending |
