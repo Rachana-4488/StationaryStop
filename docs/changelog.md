@@ -4,6 +4,27 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-14 (follow-up after Session 11)
+
+A database backup was taken before this change (kept locally, not in Git).
+
+### Changed
+
+- WordPress time zone changed from UTC to **Asia/Kolkata** (IST, UTC+5:30). Date and time formats were not changed.
+- The `DEMO10` expiry was re-saved, so it ends at **31 March 2027, 23:59:59 IST**. Before, it ended at 23:59:59 UTC, which is 05:29 on 1 April in India.
+- Checked after the change: the coupon still works at 23:59 IST on 31 March 2027 and is expired just after midnight IST on 1 April.
+
+### Observed (no changes made)
+
+- There are four existing test orders: #44, #111, #112 and #186. All are left untouched.
+- #44, #111 and #112 date from June–July 2026 and include products from before the StationeryStop catalogue.
+- **#186**: placed through the storefront checkout on 12 December 2026, 13:57 IST, while signed in as the site administrator, from the local machine.
+  - Status Processing, Cash on delivery, ₹598.
+  - Items: DEMO Geometry Box and DEMO A5 Notebooks.
+  - Free shipping (under the old shipping rules), no coupon.
+  - It appears to be an earlier manual test order.
+- Free shipping stays calculated **before** coupon discounts (approved behaviour).
+
 ## 2026-12-14 (Session 11: shipping, payments and coupon)
 
 A database backup was taken before these changes (kept locally, not in Git).
