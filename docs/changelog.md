@@ -4,6 +4,44 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-14 (Session 11: shipping, payments and coupon)
+
+A database backup was taken before these changes (kept locally, not in Git).
+
+### Shipping
+
+| Zone (matching order) | Region | Methods |
+|---|---|---|
+| 1. Gujarat (new) | India › Gujarat | Flat rate ₹49; Free shipping for orders of ₹999 or more |
+| 2. Rest of India (renamed from "India") | India | Flat rate ₹99; Free shipping for orders of ₹999 or more |
+| Locations not covered | Everywhere else | No methods (store sells and ships to India only) |
+
+- The previous unconditional free shipping in the India zone now requires a ₹999 minimum.
+- The free-shipping minimum is measured before coupon discounts.
+
+### Payments (offline demo methods only)
+
+- Cash on delivery: kept enabled.
+- Direct bank transfer: enabled, titled "Direct bank transfer (DEMO ONLY — DO NOT SEND MONEY)". No bank account details are entered.
+- Cheque and PayPal: kept disabled. PayPal is not connected to any account, and no live gateway is enabled.
+
+### Coupon
+
+- `DEMO10`: 10% off the cart, minimum spend ₹499, once per customer, 100 uses in total, expires 31 March 2027.
+- It is individual use only and does not grant free shipping.
+
+### Checkout and tax
+
+- Guest checkout turned on; account creation during checkout remains available.
+- Tax calculation stays off; selling and shipping stay limited to India.
+
+### Tested (cart only, no orders placed)
+
+- Gujarat ₹249 cart: ₹49 shipping. Maharashtra ₹249 cart: ₹99 shipping.
+- ₹969 cart: flat rate only. ₹1,018 and ₹1,899 carts: free shipping offered in both zones.
+- DEMO10 is refused below ₹499 and gives 10% off above it.
+- A second coupon is rejected while DEMO10 is applied.
+
 ## 2026-12-12
 
 ### Added

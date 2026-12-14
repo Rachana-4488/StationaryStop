@@ -39,7 +39,7 @@ Choose your own WordPress admin username and password in LocalWP. Never commit t
 |---|---|
 | Kadence theme (free) | Active |
 | WooCommerce | Active (currency INR, store country India) |
-| WooCommerce PayPal Payments | Active, not connected to any PayPal account (only Cash on Delivery is enabled) |
+| WooCommerce PayPal Payments | Active, not connected to any PayPal account (PayPal stays disabled; only offline demo methods are enabled: Cash on delivery and Direct bank transfer marked DEMO ONLY) |
 | Jetpack, Google Listings & Ads | Active |
 | Shopire theme | Inactive fallback |
 | Reddit for WooCommerce, Snapchat for WooCommerce, Fable Extra, MailPoet | Inactive |

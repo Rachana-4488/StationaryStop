@@ -12,7 +12,7 @@ Status key: **Done**, **In progress**, **Pending**. Only work that has actually 
 | 6 | Store structure: Stationery and Sports categories with sub-categories, navigation menus | Done |
 | 7 | Eight fictional DEMO products with INR prices and images | Done |
 | 8 | Homepage, header, footer and shop layout (Gutenberg core blocks) | Done |
-| 9 | WooCommerce settings review: shipping, tax, test-mode payments (only Cash on Delivery enabled now), emails | Pending |
+| 9 | WooCommerce settings (Session 11): shipping zones, tax off, offline demo payments, DEMO10 coupon, guest checkout. Email review still to do | Done (emails pending) |
 | 10 | `stationerystop-child` child theme for custom code | Pending |
 | 11 | Remaining pages content: About, Contact, FAQ, policies | Pending |
 | 12 | Custom functionality in `stationerystop-core` plugin (only if required) | Pending |

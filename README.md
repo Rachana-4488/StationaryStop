@@ -74,7 +74,7 @@ See [docs/development-roadmap.md](docs/development-roadmap.md).
 - [x] Homepage, header, footer and shop layout
 - [ ] Child theme (`stationerystop-child`) for custom code
 - [ ] Real product content and photography
-- [ ] Payment, shipping and tax configuration review (test mode only)
+- [x] Payment, shipping and tax configuration (offline demo methods only, tax off)
 - [ ] Performance, SEO and accessibility review
 - [ ] Portfolio write-up and demo deployment
 
