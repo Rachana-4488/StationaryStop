@@ -17,6 +17,20 @@ A database backup was taken before these changes (kept locally, not in Git). No 
 - **FAQ**: eight demo FAQs added (demo status, test orders, payments, shipping, DEMO10, guest checkout, tax, returns).
 - **Cash on delivery** wording only: the title is now "Cash on delivery (Demo only — no real delivery)", and the description and order instructions say "Demo only — no real delivery". The method stays enabled with the same settings.
 
+- **About Us** rewritten for StationeryStop as a fictional portfolio demo store. It no longer mentions the old brand name, and no business details are invented.
+
+### Checkout certificate investigation
+
+The browser used for the audit still refuses `https://stationarystop.local` with `ERR_CERT_AUTHORITY_INVALID`.
+
+- The served certificate matches LocalWP's file `stationarystop.local.crt` (SHA-256 `467EAC…21C8`).
+- That certificate is self-signed, valid from 1 July 2026 to 1 July 2036, and includes SAN `stationarystop.local`.
+- It is present in the login keychain.
+- macOS has **no trust settings** for it, in either the user or the admin domain.
+- `security verify-cert` therefore reports `CSSMERR_TP_NOT_TRUSTED`, and curl reports "self-signed certificate".
+
+No SSL or WooCommerce security settings were changed.
+
 ### Not changed
 
 - **Footer links.** The site address is `http://stationarystop.local`; only checkout and order pages are forced onto https by WooCommerce. Changing the footer links to https would send every visitor to the self-signed https address, so they were left as they are.
