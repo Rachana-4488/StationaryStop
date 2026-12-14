@@ -4,6 +4,29 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-14 (Session 13: checkout audit and content fixes)
+
+A database backup was taken before these changes (kept locally, not in Git). No order was placed, and orders #44, #111, #112, #186 and #202 were not modified. Stock, shipping, tax, coupon settings and live gateways are unchanged.
+
+### Changed
+
+- New page **Terms and Conditions (Demo)** (`/terms-and-conditions/`), set as WooCommerce's terms page. Previously, the terms setting pointed at the Privacy Policy.
+- **Shipping Policy** rewritten for StationeryStop. It states the current demo rates (Gujarat ₹49, Rest of India ₹99, free from ₹999 before coupon discounts) and that nothing is delivered. It no longer mentions the old brand name. The page address is unchanged.
+- **Refund and Returns Policy**: WooCommerce sample text replaced with a short demo statement (no payment is taken, nothing is delivered, so nothing is refunded or returned).
+- **Privacy Policy**: WordPress default draft and "Suggested text" placeholders replaced with a concise demo privacy notice.
+- **FAQ**: eight demo FAQs added (demo status, test orders, payments, shipping, DEMO10, guest checkout, tax, returns).
+- **Cash on delivery** wording only: the title is now "Cash on delivery (Demo only — no real delivery)", and the description and order instructions say "Demo only — no real delivery". The method stays enabled with the same settings.
+
+### Not changed
+
+- **Footer links.** The site address is `http://stationarystop.local`; only checkout and order pages are forced onto https by WooCommerce. Changing the footer links to https would send every visitor to the self-signed https address, so they were left as they are.
+
+### Audit notes
+
+- **Cart (desktop and mobile):** totals, discount labels and the DEMO10 minimum-spend error ("The minimum spend for coupon "demo10" is ₹499.00.") display clearly. There is no horizontal scrolling at 375 px.
+- **Keyboard:** keyboard focus is visible on cart controls, buttons and footer links.
+- **Checkout visual review:** blocked. WooCommerce forces checkout onto https, and the browser used for the audit does not trust LocalWP's self-signed certificate. The checkout data (terms link, payment wording, available methods COD and bank transfer) was verified from the page source instead.
+
 ## 2026-12-14 (Session 12: guest checkout test)
 
 A database backup was taken before the test (kept locally, not in Git).
