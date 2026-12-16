@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-16 (Day 1, Session 1: final content and branding audit, complete)
+
+The audit covered 32 pages: home, shop, all category pages, all 8 products, About, Contact, FAQ, the policy and terms pages, and cart. Result: **pass**. There are no old brand references, misspellings or placeholder text, and the demo notices are consistent. A database backup was taken before the corrections (kept locally, not in Git).
+
+### Changed (approved corrections)
+
+- **Homepage hero line:** "Stationery & Sports · Delivered across India" is now "Stationery & Sports · Demo store for India".
+- **Main navigation:** the empty **Office** item was removed from the Stationery submenu. The Office category itself and its slug are unchanged.
+- **Category name:** "Art And Craft" is now "Art and Craft". The slug `art_craft` and the parent (Stationery) are unchanged.
+- **Shipping Policy address:** `/sample-page/` is now `/shipping-policy/`. Every internal link was updated: the Contact, FAQ and Terms pages, the footer block, the footer menu (follows automatically) and an unused block-navigation entry. No internal link points to the old address.
+- **Site tagline (homepage browser title):** "Stationery Destination" is now "Stationery & Sports, Demo Store".
+
+### Verified
+
+- All internal links return 200, except "My account". That link redirects to https, which has the known LocalWP certificate issue and is left for Session 2.
+- Homepage checked at 1440 px (desktop) and 390 px (mobile), including the mobile menu, which now shows School, Books and Art and Craft under Stationery.
+- Products, orders, stock, coupon usage, shipping zones, payment methods, tax and secure-checkout settings are unchanged.
+
 ## 2026-12-16 (Session 13 follow-up: homepage trust strip)
 
 A database backup was taken before the change (kept locally, not in Git).
