@@ -4,6 +4,26 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-16 (Session 13 follow-up: homepage trust strip)
+
+A database backup was taken before the change (kept locally, not in Git).
+
+### Changed
+
+- The homepage trust-strip headings now read **"Demo shipping rates displayed"**, **"Demo refund policy"** and **"Demo payment options"**. The existing icons, styling, spacing and column layout are unchanged.
+- The second-line claims under each heading were removed, because they implied real delivery, returns and online payments: "Across major Indian cities", "7-day hassle-free returns" and "UPI, cards and wallets".
+
+### Verified
+
+- Desktop, 1440 px wide: three columns, each heading on one line, no horizontal scrolling.
+- Mobile, 390 px wide: headings stack and stay centred, no horizontal scrolling.
+- The removed phrases no longer appear on the homepage.
+
+### Portfolio screenshots (stored locally outside the repository, not in Git)
+
+- Retaken: `portfolio-assets/screenshots/01-storefront-desktop/01-homepage-desktop.png` and `02-storefront-mobile/02-homepage-mobile.png`.
+- The previous versions are kept in `portfolio-assets/screenshots/_backup-2026-12-16-before-trust-strip/`.
+
 ## 2026-12-14 (Session 13: checkout audit and content fixes)
 
 A database backup was taken before these changes (kept locally, not in Git). No order was placed, and orders #44, #111, #112, #186 and #202 were not modified. Stock, shipping, tax, coupon settings and live gateways are unchanged.
