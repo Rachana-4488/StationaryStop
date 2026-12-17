@@ -6,7 +6,7 @@ A WooCommerce demo store selling **stationery** and **sports** products, built a
 
 ## 1. Project description
 
-StationeryStop is a WordPress + WooCommerce online store developed locally with LocalWP and styled with the free Kadence theme. This repository (`StationaryStop` on GitHub) holds only the project's own work: documentation, and later a custom child theme and plugin. It does not contain the WordPress installation.
+StationeryStop is a WordPress + WooCommerce online store developed locally with LocalWP and styled with the free Kadence theme. This repository (`StationaryStop` on GitHub) holds only the project's own work: documentation and one small must-use plugin (`wp-content/mu-plugins/stationerystop-header-cart-count.php`). It does not contain the WordPress installation.
 
 ## 2. Project objectives
 
@@ -28,10 +28,12 @@ StationeryStop is a WordPress + WooCommerce online store developed locally with 
 
 ## 4. Main product departments
 
-| Department | Sub-categories |
+| Department | Shown in the menu |
 |---|---|
-| **Stationery** | School (Compass, Erasers, Geometry Boxes, Pencils, Pens, Scale), Books (Notebooks, Registers), Art And Craft, Office |
+| **Stationery** | School (Pens, Pencils, Geometry Boxes), Books (Notebooks), Art and Craft |
 | **Sports** | Cricket, Football, Fitness |
+
+Some sub-categories have no products yet: Compass, Erasers, Scale, Registers and Office. They exist in WooCommerce but are not linked from the menu.
 
 Eight clearly labelled, fictional **DEMO** products (five stationery, three sports) are used for layout and checkout testing.
 
@@ -47,7 +49,8 @@ See [docs/setup-instructions.md](docs/setup-instructions.md). In short:
 
 - Frontend: http://stationarystop.local
 - Dashboard: http://stationarystop.local/wp-admin
-- Checkout and My Account use HTTPS (WooCommerce "Force secure checkout"). Trust LocalWP's certificate via the site's SSL setting in LocalWP.
+- Checkout and My Account use HTTPS (WooCommerce "Force secure checkout"). On this machine they use a website-only local certificate, trusted for SSL in the macOS System keychain. See "Local HTTPS certificate" in [docs/setup-instructions.md](docs/setup-instructions.md).
+- **Do not** click **Trust** or change SSL settings for this site in LocalWP. Doing so may restore LocalWP's original certificate and bring back the browser warning.
 
 Login details are chosen locally and are never stored in this repository.
 
@@ -72,12 +75,15 @@ See [docs/development-roadmap.md](docs/development-roadmap.md).
 - [x] Stationery and Sports category structure
 - [x] Eight fictional demo products
 - [x] Homepage, header, footer and shop layout
-- [ ] Child theme (`stationerystop-child`) for custom code
-- [ ] Real product content and photography
+- [ ] Child theme (`stationerystop-child`): not needed so far; the one custom snippet is a must-use plugin
+- [x] Product photos (free-licence stock images, plus one illustration)
 - [x] Payment, shipping and tax configuration (offline demo methods only, tax off)
+- [x] Content pages: About, Contact, FAQ, Shipping, Refund, Privacy and demo Terms
+- [x] Local HTTPS certificate and secure checkout verified in the browser
+- [x] Functional QA on desktop (1440 px) and mobile (390 px)
 - [ ] Performance, SEO and accessibility review
-- [ ] Portfolio write-up and demo deployment
+- [ ] Portfolio write-up (drafted locally) and public demo deployment (not planned yet)
 
 ## 9. Current project status
 
-**Storefront foundation complete.** The store runs locally on Kadence with a branded header and footer, a block-built homepage, Stationery and Sports departments and eight demo products. Next: child theme, content, and a checkout/payment review in test mode.
+**Demo store complete (local only).** The store runs locally on Kadence. It has a branded header and footer, a block-built homepage, Stationery and Sports departments, eight demo products, demo shipping and payment settings, content and policy pages, and an HTTPS checkout verified in the browser. It is not hosted publicly. It takes no real payments and fulfils no orders. Still open: performance, SEO and accessibility review.
