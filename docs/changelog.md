@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-17 (Day 1: approved cosmetic fixes D1 and D2)
+
+A database backup was taken first (kept locally, outside Git).
+
+### Fixed
+
+- **D1, header cart count on the block Cart page:** the Kadence header count only updated after a page reload. The new must-use plugin `wp-content/mu-plugins/stationerystop-header-cart-count.php` adds a small script that loads on the Cart page only. It reads the item count from WooCommerce's cart data store and updates the header number. It changes no cart data, makes no extra requests and does not reload the page.
+- **D2, mobile checkout "Edit" link:** the link wrapped onto two lines ("Edi" / "t") at 390 px. One CSS rule was added to the Customizer's Additional CSS, which is stored in the database rather than in Git:
+  `.wc-block-components-address-card__edit{white-space:nowrap;flex-shrink:0;}`
+
+### Verified
+
+- **Header count:** follows quantity +/− and item removal on desktop and mobile, including down to 0 when the cart is emptied. It also matches after a reload.
+- **Totals:** unchanged and correct.
+- **Checkout:** Edit shows on one line at 390 px and 1440 px; shipping, totals and the demo payment options are unchanged.
+- **Errors:** no console errors.
+- **Orders:** none placed.
+
 ## 2026-12-17 (Day 1, Session 2: local HTTPS certificate and checkout verification, complete)
 
 - **Problem:** LocalWP's certificate for `stationarystop.local` had no macOS trust setting and is a CA-type certificate, so Chrome blocked the HTTPS Checkout and My Account pages (`ERR_CERT_AUTHORITY_INVALID`).
