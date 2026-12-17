@@ -4,6 +4,16 @@ All notable changes to this project are recorded here. Format based on [Keep a C
 
 ## [Unreleased]
 
+## 2026-12-17 (Day 1, Session 2: local HTTPS certificate and checkout verification, complete)
+
+- **Problem:** LocalWP's certificate for `stationarystop.local` had no macOS trust setting and is a CA-type certificate, so Chrome blocked the HTTPS Checkout and My Account pages (`ERR_CERT_AUTHORITY_INVALID`).
+- **Fix:** it was replaced with a website-only certificate (CA:FALSE, valid until 20 March 2029). The owner trusted it for SSL in the System keychain. LocalWP's original certificate is backed up locally in `backups/ssl-2026-12-16-localwp-original/`, outside Git.
+- **Verified in normal Chrome (no bypass flags), desktop and mobile:**
+  - Cart to Checkout, Checkout and My Account load over HTTPS (TLS 1.3).
+  - No certificate warnings, no mixed content, no console errors.
+  - No order was placed.
+- **Unchanged:** no WordPress or WooCommerce settings. Force secure checkout stays on. See "Local HTTPS certificate" in `docs/setup-instructions.md`, including the warning about LocalWP's Trust button.
+
 ## 2026-12-16 (Day 1, Session 1: final content and branding audit, complete)
 
 The audit covered 32 pages: home, shop, all category pages, all 8 products, About, Contact, FAQ, the policy and terms pages, and cart. Result: **pass**. There are no old brand references, misspellings or placeholder text, and the demo notices are consistent. A database backup was taken before the corrections (kept locally, not in Git).

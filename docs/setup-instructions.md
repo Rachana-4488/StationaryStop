@@ -65,6 +65,24 @@ Only allowlisted files (docs, README, our own child theme / plugin) can be commi
 - Frontend: http://stationarystop.local
 - Dashboard: http://stationarystop.local/wp-admin
 
+## Local HTTPS certificate (checkout and My Account)
+
+WooCommerce **Force secure checkout** is on, so Checkout, My Account and order confirmation always open on `https://stationarystop.local`. The rest of the site uses http.
+
+- **Original problem:** LocalWP's own certificate was stored in the macOS System keychain with no trust setting, so Chrome showed `NET::ERR_CERT_AUTHORITY_INVALID`, even though LocalWP reported it as "Trusted". The certificate is also marked as a CA (able to sign other certificates). Trusting it without restrictions would be a security risk, and a trust entry limited to one hostname is ignored by Chrome.
+- **Fix (17 December 2026):** a website-only certificate was created with openssl and placed in LocalWP's certificate folder (`~/Library/Application Support/Local/run/router/nginx/certs/stationarystop.local.crt` / `.key`). It cannot sign other certificates (CA:FALSE, server authentication only) and covers `stationarystop.local` and `*.stationarystop.local`. It is valid until 20 March 2029. The owner trusted it for SSL in the System keychain with `security add-trusted-cert`. Chrome now opens Checkout and My Account without warnings. No WordPress or WooCommerce setting was changed.
+- **Original certificate backup:** `../../backups/ssl-2026-12-16-localwp-original/`, i.e. `~/Local Sites/stationarystop/backups/…`, outside Git.
+- **Warning:** clicking **Trust** next to SSL in LocalWP, or changing this site's SSL or domain settings there, may regenerate LocalWP's old CA-type certificate. If that happens, the browser warning returns. Ask before doing it.
+- **How to recognise the working setup:**
+  - `https://stationarystop.local/checkout/` opens in Chrome with no "Your connection is not private" page.
+  - The certificate's SHA-256 fingerprint starts `D9:10:B8` and ends `E0:DD:96`, and it has no CA flag.
+  - `security verify-cert -c <crt> -p ssl -s stationarystop.local` reports "certificate verification successful".
+  - `security dump-trust-settings -d` lists one entry, `stationarystop.local`, with the SSL policy.
+- **Undo:**
+  1. Remove the trust entry: `sudo security remove-trusted-cert -d <crt>`.
+  2. Copy the two backup files back into LocalWP's certificate folder.
+  3. Restart the site in LocalWP.
+
 ## What is tracked
 
 - `README.md`, `.gitignore`, `docs/`
